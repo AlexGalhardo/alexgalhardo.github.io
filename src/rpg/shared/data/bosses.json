@@ -1,0 +1,530 @@
+{
+	"$schema": "../schemas/bosses.schema.json",
+	"bosses": [
+		{
+			"id": "munster",
+			"name": "Munster",
+			"tier": 0,
+			"family": "rodent",
+			"hp": 240,
+			"xp": 480,
+			"gold": {
+				"min": 75,
+				"max": 150
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 7,
+					"max": 15,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 8,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "poison_spit",
+					"element": "earth",
+					"min": 10,
+					"max": 19,
+					"weight": 2,
+					"status": {
+						"id": "poison",
+						"chance": 15,
+						"damagePct": 20
+					}
+				}
+			],
+			"chargeAttack": "melee",
+			"resistances": {
+				"earth": 50,
+				"energy": 125
+			}
+		},
+		{
+			"id": "the_horned_fox",
+			"name": "The Horned Fox",
+			"tier": 1,
+			"family": "giant",
+			"hp": 408,
+			"xp": 1104,
+			"gold": {
+				"min": 135,
+				"max": 270
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 10,
+					"max": 21,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 9,
+						"damagePct": 15
+					}
+				}
+			],
+			"chargeAttack": "melee",
+			"resistances": {
+				"energy": 110,
+				"physical": 90
+			}
+		},
+		{
+			"id": "the_old_widow",
+			"name": "The Old Widow",
+			"tier": 2,
+			"family": "insect",
+			"hp": 693,
+			"xp": 2536,
+			"gold": {
+				"min": 245,
+				"max": 490
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 16,
+					"max": 32,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 10,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "poison_spit",
+					"element": "earth",
+					"min": 21,
+					"max": 40,
+					"weight": 2,
+					"status": {
+						"id": "poison",
+						"chance": 17,
+						"damagePct": 20
+					}
+				},
+				{
+					"id": "stun_blow",
+					"element": "physical",
+					"min": 13,
+					"max": 24,
+					"weight": 1,
+					"status": {
+						"id": "stun",
+						"chance": 35,
+						"damagePct": 0
+					}
+				}
+			],
+			"chargeAttack": "poison_spit",
+			"resistances": {
+				"earth": 50,
+				"energy": 125,
+				"fire": 120
+			}
+		},
+		{
+			"id": "dharalion",
+			"name": "Dharalion",
+			"tier": 3,
+			"family": "mage",
+			"hp": 1179,
+			"xp": 5840,
+			"gold": {
+				"min": 435,
+				"max": 870
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 23,
+					"max": 46,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 11,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "energy_beam",
+					"element": "energy",
+					"min": 31,
+					"max": 58,
+					"weight": 2,
+					"status": {
+						"id": "electrify",
+						"chance": 18,
+						"damagePct": 20
+					}
+				},
+				{
+					"id": "stun_blow",
+					"element": "physical",
+					"min": 19,
+					"max": 35,
+					"weight": 1,
+					"status": {
+						"id": "stun",
+						"chance": 35,
+						"damagePct": 0
+					}
+				}
+			],
+			"chargeAttack": "energy_beam",
+			"resistances": {
+				"earth": 125,
+				"energy": 50,
+				"physical": 110
+			}
+		},
+		{
+			"id": "demodras",
+			"name": "Demodras",
+			"tier": 4,
+			"family": "dragon",
+			"hp": 2004,
+			"xp": 13432,
+			"gold": {
+				"min": 785,
+				"max": 1570
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 34,
+					"max": 68,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 12,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "fire_blast",
+					"element": "fire",
+					"min": 45,
+					"max": 85,
+					"weight": 2,
+					"status": {
+						"id": "burn",
+						"chance": 19,
+						"damagePct": 20
+					}
+				},
+				{
+					"id": "stun_blow",
+					"element": "physical",
+					"min": 28,
+					"max": 51,
+					"weight": 1,
+					"status": {
+						"id": "stun",
+						"chance": 35,
+						"damagePct": 0
+					}
+				}
+			],
+			"chargeAttack": "fire_blast",
+			"resistances": {
+				"earth": 80,
+				"fire": 50,
+				"ice": 125
+			}
+		},
+		{
+			"id": "zulazza_the_corruptor",
+			"name": "Zulazza the Corruptor",
+			"tier": 5,
+			"family": "reptile",
+			"hp": 3408,
+			"xp": 30896,
+			"gold": {
+				"min": 1415,
+				"max": 2830
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 50,
+					"max": 100,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 13,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "poison_spit",
+					"element": "earth",
+					"min": 67,
+					"max": 126,
+					"weight": 2,
+					"status": {
+						"id": "poison",
+						"chance": 20,
+						"damagePct": 20
+					}
+				},
+				{
+					"id": "stun_blow",
+					"element": "physical",
+					"min": 42,
+					"max": 75,
+					"weight": 1,
+					"status": {
+						"id": "stun",
+						"chance": 35,
+						"damagePct": 0
+					}
+				}
+			],
+			"chargeAttack": "poison_spit",
+			"resistances": {
+				"earth": 50,
+				"energy": 125,
+				"ice": 120
+			}
+		},
+		{
+			"id": "orshabaal",
+			"name": "Orshabaal",
+			"tier": 6,
+			"family": "demon",
+			"hp": 5793,
+			"xp": 71056,
+			"gold": {
+				"min": 2550,
+				"max": 5100
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 73,
+					"max": 146,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 14,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "fire_blast",
+					"element": "fire",
+					"min": 97,
+					"max": 183,
+					"weight": 2,
+					"status": {
+						"id": "burn",
+						"chance": 21,
+						"damagePct": 20
+					}
+				},
+				{
+					"id": "stun_blow",
+					"element": "physical",
+					"min": 61,
+					"max": 109,
+					"weight": 1,
+					"status": {
+						"id": "stun",
+						"chance": 35,
+						"damagePct": 0
+					}
+				}
+			],
+			"chargeAttack": "fire_blast",
+			"resistances": {
+				"death": 80,
+				"fire": 40,
+				"holy": 130,
+				"ice": 110
+			}
+		},
+		{
+			"id": "ghazbaran",
+			"name": "Ghazbaran",
+			"tier": 7,
+			"family": "demon",
+			"hp": 9849,
+			"xp": 163432,
+			"gold": {
+				"min": 4590,
+				"max": 9180
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 106,
+					"max": 212,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 15,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "death_strike",
+					"element": "death",
+					"min": 141,
+					"max": 265,
+					"weight": 2,
+					"status": {
+						"id": "curse",
+						"chance": 22,
+						"damagePct": 20
+					}
+				},
+				{
+					"id": "stun_blow",
+					"element": "physical",
+					"min": 88,
+					"max": 159,
+					"weight": 1,
+					"status": {
+						"id": "stun",
+						"chance": 35,
+						"damagePct": 0
+					}
+				}
+			],
+			"chargeAttack": "melee",
+			"resistances": {
+				"death": 50,
+				"fire": 40,
+				"holy": 130,
+				"ice": 110
+			}
+		},
+		{
+			"id": "morgaroth",
+			"name": "Morgaroth",
+			"tier": 8,
+			"family": "demon",
+			"hp": 16743,
+			"xp": 375896,
+			"gold": {
+				"min": 8265,
+				"max": 16530
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 153,
+					"max": 307,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 16,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "fire_blast",
+					"element": "fire",
+					"min": 204,
+					"max": 384,
+					"weight": 2,
+					"status": {
+						"id": "burn",
+						"chance": 23,
+						"damagePct": 20
+					}
+				},
+				{
+					"id": "stun_blow",
+					"element": "physical",
+					"min": 128,
+					"max": 230,
+					"weight": 1,
+					"status": {
+						"id": "stun",
+						"chance": 35,
+						"damagePct": 0
+					}
+				}
+			],
+			"chargeAttack": "fire_blast",
+			"resistances": {
+				"death": 80,
+				"fire": 40,
+				"holy": 130,
+				"ice": 110
+			}
+		},
+		{
+			"id": "ferumbras",
+			"name": "Ferumbras",
+			"tier": 9,
+			"family": "mage",
+			"hp": 28461,
+			"xp": 864552,
+			"gold": {
+				"min": 14875,
+				"max": 29750
+			},
+			"attacks": [
+				{
+					"id": "melee",
+					"element": "physical",
+					"min": 223,
+					"max": 447,
+					"weight": 3,
+					"status": {
+						"id": "bleed",
+						"chance": 17,
+						"damagePct": 15
+					}
+				},
+				{
+					"id": "death_strike",
+					"element": "death",
+					"min": 298,
+					"max": 559,
+					"weight": 2,
+					"status": {
+						"id": "curse",
+						"chance": 24,
+						"damagePct": 20
+					}
+				},
+				{
+					"id": "stun_blow",
+					"element": "physical",
+					"min": 186,
+					"max": 335,
+					"weight": 1,
+					"status": {
+						"id": "stun",
+						"chance": 35,
+						"damagePct": 0
+					}
+				}
+			],
+			"chargeAttack": "death_strike",
+			"resistances": {
+				"death": 50,
+				"holy": 125,
+				"physical": 110
+			}
+		}
+	]
+}

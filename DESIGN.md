@@ -1,48 +1,43 @@
-# DESIGN.md — Phosphor Workbench Design System
+# DESIGN.md — Phosphor Terminal Design System
 
-Crafted following **Impeccable** (`https://impeccable.style/`) design discipline and craft-floor standards.
+Crafted following **Impeccable** (`https://impeccable.style/`) design craft standards.
 
-## Visual World: Phosphor Workbench
+## Visual World: Single-Viewport Phosphor Terminal
 
-A precision dark-lab / oscilloscope engineering environment calibrated for a modern, youthful systems programmer — combining crisp vector geometry, real-time 3D wireframe telemetry, and a live interactive terminal shell without resorting to generic cyberpunk clichés or AI-slop purple gradients.
+An authentic, focused systems-engineering terminal floating inside a locked `100dvh` viewport (`overflow: hidden`) over a subtle, interactive 2D/3D ambient canvas — zero page scroll, zero marketing bloat, zero generic AI-slop gradients.
 
-### Dual Theme Tokens
+### Four High-Contrast Themes (`theme phosphor|amber|ice|paper`)
 
-| Role | Phosphor Obsidian (Default Dark) | Blueprint Paper (Light) | Contrast Target |
-| --- | --- | --- | --- |
-| Ground (`--bg-ground`) | `#090C0B` | `#F4F5F1` | Base canvas |
-| Surface 1 (`--bg-surface`) | `#101513` | `#FFFFFF` | Card / panel |
-| Surface 2 (`--bg-elevated`) | `#161E1A` | `#EAECE6` | Interactive wells |
-| Ink Primary (`--ink-primary`) | `#EEF4F0` | `#0F1714` | > 15:1 |
-| Ink Secondary (`--ink-secondary`) | `#A3B6AC` | `#42544B` | > 7:1 |
-| Ink Muted (`--ink-muted`) | `#7F9489` | `#53665D` | >= 4.7:1 |
-| Accent Signal (`--accent`) | `#36E598` | `#0A784B` | >= 5.5:1 (light) / 12:1 (dark) |
-| Accent Warm (`--accent-amber`) | `#F5A623` | `#B45309` | Releases / Rust / Telemetry |
-| Accent Wire (`--accent-cyan`) | `#47C1FF` | `#0369A1` | Go / Spatial axis |
-| Hairline (`--border`) | `rgba(218, 236, 226, 0.12)` | `rgba(15, 23, 20, 0.13)` | Elevation boundary |
+| Theme | Ground | Terminal Surface | Primary Ink | Accent Signal |
+| --- | --- | --- | --- | --- |
+| `phosphor` (default) | `#070A09` | `rgba(10, 15, 13, 0.92)` | `#ECF5F0` | `#36E598` (Phosphor Emerald) |
+| `amber` | `#0B0805` | `rgba(18, 13, 8, 0.93)` | `#F9EEDC` | `#F5A623` (P3 Amber CRT) |
+| `ice` | `#060B10` | `rgba(9, 16, 23, 0.93)` | `#E8F4FC` | `#38BDF8` (Cyber Ice) |
+| `paper` (light) | `#EAEEE7` | `rgba(249, 251, 247, 0.95)` | `#0F1A15` | `#097347` (Blueprint Ink) |
 
-### Anti-Slop Commitments (Impeccable Craft Floor)
-
-- **No purple-blue AI gradients** and **no gradient text** — emphasis comes from weight, scale, and high-contrast phosphor accents.
-- **No kickers or eyebrows above headings** — every heading carries its own weight cleanly.
-- **No decorative section numbers (`01 / 02 / 03`)**.
-- **No nested cards** and **no uniform 10-card cookie-cutter grid** — projects use an asymmetric flagship showcase paired with a high-density engineering ledger table and an interactive slide-over spec drawer.
-- **Single elevation declaration** — crisp 1px structural hairlines (no ghost cards combining border + soft shadow).
-- **No emoji icon substitutes** — custom inline SVG icon system at uniform `1.5px` stroke weight.
-- **Themed browser surfaces** — custom `::selection`, `caret-color`, custom scrollbars, `:focus-visible` phosphor outline, `text-underline-offset`, and `font-variant-numeric: tabular-nums` on all numerical telemetry, versions, and star/byte counts.
+Every theme meets WCAG AA contrast targets across primary text, secondary copy, muted hints, interactive chips, and terminal status bars.
 
 ## Typography
 
-Self-hosted via `@fontsource` (zero third-party font latency, never Inter/Roboto):
+Self-hosted via `@fontsource` (zero third-party font latency):
 
-- **Display / Headings:** `Bricolage Grotesque` (600, 700, Latin subset) — distinctive, architectural character with balanced wrapping (`text-wrap: balance`), tracking floor `-0.028em` (never past `-0.04em`), display capped at `clamp(2.65rem, 5.4vw, 4.45rem)`.
-- **Body / Interface:** `DM Sans` (400, 500, 700) — readable `65–72ch` measure for prose and project summaries.
-- **Code / Terminal / Telemetry:** `JetBrains Mono` (400, 500, 600) — strictly reserved for shell I/O, flags, version tags, byte metrics, and 3D coordinates (never used as a costume for body paragraphs).
+- **Terminal & Telemetry:** `JetBrains Mono` (400, 500, 600, Latin subset) — crisp ASCII art rendering, tabular alignment, Unicode progress bars, and tmux status bar metrics (`font-variant-numeric: tabular-nums`).
+- **Session & Dossier Titles:** `Bricolage Grotesque` (600, 700, Latin subset) — subtle architectural personality on window chrome, dossier titles, and RPG headings.
 
-## Motion Thesis (2D + 3D)
+## Spatial Layout & Motion
 
-- **Focal 3D Moment:** A zero-dependency HiDPI 3D perspective-projected wireframe icosahedron + dual-octahedron core orbited by 10 interactive repository nodes on `<canvas>`. Supports drag-to-orbit with exponential inertia, pointer proximity focus, live terminal commands (`3d spin|pause|reset`), and click-to-inspect. Automatically pauses when scrolled offscreen or when the tab is hidden.
-- **3D Surface Response:** Flagship project containers apply subtle pointer-tracked 3D perspective tilt (`rotateX`/`rotateY` <= 4deg) strictly on an inner `.tilt-surface` child so the outer pointer hit-target never shifts or flickers.
-- **2D Terminal & Telemetry:** Smooth 2D live terminal command palette (`help`, `whoami`, `ls`, `cat`, `open`, `stack`, `focus`, `theme`, `3d`, `clear`) with blinking phosphor cursor, tab completion, history, and an interactive 2D oscilloscope telemetry wave in the Architecture section.
-- **Timing & Easing:** Exponential ease-out `cubic-bezier(0.16, 1, 0.3, 1)` (120ms immediate feedback, 220ms state transitions, 360ms drawer transitions).
-- **Reduced Motion (`prefers-reduced-motion: reduce`):** Renders a clean static 3D geometric frame, disables 3D card tilt and continuous oscillation, and preserves instant opacity/color feedback so every interactive control remains crisp and legible.
+- **Viewport Lock:** `html, body` fixed to `100dvh` with `overflow: hidden`. Only the inner terminal viewport (`.term-output` / `.rpg-stage`) scrolls cleanly inside the window frame.
+- **Responsive Geometry:** Centered at `min(1180px, 88vw)` × `min(840px, 87dvh)` on desktop; cleanly edge-padded (`8px` inset, `100%` width/height) on mobile.
+- **Interactive Ambient Canvas (`ambient-canvas.ts`):**
+  - 3D perspective-projected wireframe modes: `orbit` (icosahedron + 10 orbiting repo nodes), `cube` (nested dual-cube tesseract wireframe), `nodes` (3D repository constellation network).
+  - Mouse parallax & background drag-to-orbit with smooth inertia.
+  - Optional 2D phosphor Matrix rain overlay (`matrix on|off`).
+  - Automatically pauses when tab is hidden and renders a crisp static frame under `prefers-reduced-motion: reduce`.
+- **Optional Terminal Effects:** Subtle CRT scanline overlay (`crt on|off`) and 1.2s chromatic glitch pulse (`glitch`), both respecting `prefers-reduced-motion`.
+
+## Impeccable Craft Floor Commitments
+
+- Zero purple-indigo AI gradients, zero `bg-clip-text`, zero `feTurbulence` noise.
+- Zero macOS traffic-light clichés — clean minimal TUI titlebar + tmux-style bottom status bar.
+- Progressive enhancement: `<noscript>` and screen-reader `<nav class="sr-only">` expose all 10 grounded GitHub repository URLs immediately in static HTML.
+- Lazy code splitting: the authentic `CLI-Turn-Based-RPG-Game` engine + shared data chunk loads on demand via dynamic `import()` when `play rpg` / `rpg` is invoked.

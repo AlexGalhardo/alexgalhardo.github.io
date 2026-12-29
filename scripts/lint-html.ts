@@ -5,6 +5,7 @@ const filesToCheck = [
   "src/pages/index.astro",
   "src/layouts/Layout.astro",
   "src/styles/global.css",
+  "src/scripts/terminal-app.ts",
 ];
 
 const errors: string[] = [];
@@ -28,4 +29,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log("LINT PASS: Source templates adhere to Phosphor Workbench & Impeccable craft rules.");
+console.log("LINT PASS: Source templates adhere to Phosphor Terminal & Impeccable craft rules.");

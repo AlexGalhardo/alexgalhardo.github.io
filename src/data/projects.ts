@@ -8,8 +8,16 @@ export interface LanguageSlice {
   color: string;
 }
 
+export interface ProjectLocaleCopy {
+  categoryLabel: string;
+  tagline: string;
+  summary: string;
+  highlights: string[];
+}
+
 export interface Project {
   id: string;
+  aliases: string[];
   name: string;
   repo: string;
   githubUrl: string;
@@ -22,15 +30,16 @@ export interface Project {
   category: ProjectCategory;
   categoryLabel: string;
   featured: boolean;
-  featuredSpan?: "wide" | "standard";
   stars: number;
   forks: number;
   pushedAt: string;
   tagline: string;
   summary: string;
   highlights: string[];
+  pt: ProjectLocaleCopy;
   stack: string[];
   quickCommand?: string;
+  playableRpg?: boolean;
   languages: Record<string, number>;
   orbit: {
     radius: number;
@@ -70,11 +79,14 @@ export const PROFILE = {
   followers: 543,
   headline: "Alex Galhardo",
   bio: "Software engineer building local-first native tools, Go & Rust engines, full-stack frameworks, and polyglot systems foundations — shipped cleanly in the open.",
+  bioPt:
+    "Engenheiro de software construindo ferramentas nativas local-first, motores em Go & Rust, frameworks full-stack e fundamentos de sistemas poliglotas — tudo aberto no GitHub.",
 } as const;
 
 export const PROJECTS: Project[] = [
   {
     id: "reforgeon",
+    aliases: ["ps2", "recomp"],
     name: "reforgeon",
     repo: "AlexGalhardo/reforgeon",
     githubUrl: "https://github.com/AlexGalhardo/reforgeon",
@@ -87,7 +99,6 @@ export const PROJECTS: Project[] = [
     category: "systems",
     categoryLabel: "Systems",
     featured: true,
-    featuredSpan: "wide",
     stars: 0,
     forks: 0,
     pushedAt: "2026-12-26",
@@ -99,6 +110,17 @@ export const PROJECTS: Project[] = [
       "Isolated engine process boundary owned by an explicit contract and ADR-driven architecture",
       "Zero bundled game data, BIOS, firmware, or keys — strictly operates on user-owned discs",
     ],
+    pt: {
+      categoryLabel: "Sistemas",
+      tagline: "Plataforma universal de recompilação de jogos em Rust: discos de console reconstruídos como programas nativos.",
+      summary:
+        "Plataforma desktop em Rust que analisa imagens de discos de console legítimos e orquestra recompilação estática nativa sob um contrato limpo de engine — gerenciando biblioteca, configurações, saves, patches e matriz de compatibilidade. Começa com PlayStation 2 no Windows x64, com Linux, macOS, Android e PSP no roadmap.",
+      highlights: [
+        "Identificação de disco, análise de executáveis e orquestração nativa via CLI + launcher",
+        "Fronteira de processo isolada guiada por contrato explícito e arquitetura orientada a ADRs",
+        "Zero dados de jogos, BIOS, firmware ou chaves embutidos — opera estritamente sobre discos do usuário",
+      ],
+    },
     stack: ["Rust", "Python", "TypeScript", "Astro", "Windows x64"],
     quickCommand: "git clone https://github.com/AlexGalhardo/reforgeon.git",
     languages: {
@@ -112,6 +134,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "stuarty",
+    aliases: ["studio", "gpui"],
     name: "stuarty",
     repo: "AlexGalhardo/stuarty",
     githubUrl: "https://github.com/AlexGalhardo/stuarty",
@@ -124,7 +147,6 @@ export const PROJECTS: Project[] = [
     category: "desktop",
     categoryLabel: "Desktop Studio",
     featured: true,
-    featuredSpan: "standard",
     stars: 0,
     forks: 0,
     pushedAt: "2026-12-26",
@@ -136,6 +158,17 @@ export const PROJECTS: Project[] = [
       "Single project pipeline from initial idea to review and explicit human-approved publish",
       "100% local-first: zero mandatory cloud lock-in, credentials stay on disk",
     ],
+    pt: {
+      categoryLabel: "Estúdio Desktop",
+      tagline: "Estúdio desktop local-first acelerado por GPU para produção audiovisual e publicação de texto.",
+      summary:
+        "Crie, edite, organize e publique vídeos, imagens, áudios e textos em um único workspace nativo. Construído com GPUI Kit (interface GPU em Rust) sobre um núcleo de comandos em Go e motor de mídia em Rust, com agentes de IA colaborando localmente sem enviar arquivos ou credenciais para nuvem.",
+      highlights: [
+        "Interface nativa Rust GPUI Kit + shaders WGSL integrados a um núcleo Go de alto desempenho",
+        "Pipeline único da ideia inicial até revisão e publicação aprovada explicitamente por humanos",
+        "100% local-first: zero dependência obrigatória de nuvem, credenciais permanecem no disco",
+      ],
+    },
     stack: ["Go", "Rust", "GPUI Kit", "WGSL", "TypeScript"],
     quickCommand: "git clone https://github.com/AlexGalhardo/stuarty.git",
     languages: {
@@ -150,6 +183,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "vukem",
+    aliases: ["mvc", "framework"],
     name: "vukem",
     repo: "AlexGalhardo/vukem",
     githubUrl: "https://github.com/AlexGalhardo/vukem",
@@ -162,7 +196,6 @@ export const PROJECTS: Project[] = [
     category: "frameworks",
     categoryLabel: "Framework",
     featured: true,
-    featuredSpan: "standard",
     stars: 0,
     forks: 0,
     pushedAt: "2026-12-29",
@@ -174,6 +207,17 @@ export const PROJECTS: Project[] = [
       "Typed validation package (z) supporting unions, codecs, brands, and TS/JSON Schema export",
       "SQL-first generic ORM with relations, aggregates, and built-in SQLite + multi-DB drivers",
     ],
+    pt: {
+      categoryLabel: "Framework",
+      tagline: "Framework web MVC full-stack completo em Go construído sobre net/http e a stdlib.",
+      summary:
+        "Framework MVC em Go completo para APIs e aplicações web full-stack sem brigar com a biblioteca padrão. Inclui roteador nativo net/http com suporte a HTTP/3, validação tipada estilo Zod exportável para JSON Schema/TypeScript e ORM genérico SQL-first para SQLite, PostgreSQL, MySQL, MongoDB e Turso.",
+      highlights: [
+        "Roteador nativo net/http com rotas nomeadas, resources, host groups e middleware determinístico",
+        "Pacote de validação tipada (z) com unions, codecs, brands e exportação TS/JSON Schema",
+        "ORM genérico SQL-first com relações, agregações, SQLite embutido e múltiplos drivers",
+      ],
+    },
     stack: ["Go", "net/http", "HTTP/3", "SQLite", "TypeScript"],
     quickCommand: "git clone https://github.com/AlexGalhardo/vukem.git",
     languages: {
@@ -187,6 +231,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "computer-science-fundamentals",
+    aliases: ["csf", "cs", "fundamentals"],
     name: "computer-science-fundamentals",
     repo: "AlexGalhardo/computer-science-fundamentals",
     githubUrl: "https://github.com/AlexGalhardo/computer-science-fundamentals",
@@ -199,7 +244,6 @@ export const PROJECTS: Project[] = [
     category: "education",
     categoryLabel: "CS & Polyglot",
     featured: true,
-    featuredSpan: "wide",
     stars: 1284,
     forks: 248,
     pushedAt: "2026-11-13",
@@ -211,6 +255,17 @@ export const PROJECTS: Project[] = [
       "32 interactive theory tracks available in EN, PT-BR, and ES",
       "Executable mini-projects with tests and benchmarks across 10+ programming languages",
     ],
+    pt: {
+      categoryLabel: "CC & Poliglota",
+      tagline: "Quiz trilíngue de fundamentos de Ciência da Computação (32 áreas) e mini-projetos executáveis com benchmarks.",
+      summary:
+        "Fundamentos de Ciência da Computação para responder, executar e medir: currículo trilíngue (Inglês, Português, Espanhol) cobrindo 32 áreas essenciais junto a mini-projetos executáveis com testes automatizados, benchmarks e explicações em TypeScript, Go, Rust, Python, C++, Elixir, Java e Assembly.",
+      highlights: [
+        "1.284+ estrelas e 248 forks de desenvolvedores estudando fundamentos de CC passo a passo",
+        "32 trilhas teóricas interativas disponíveis em EN, PT-BR e ES",
+        "Mini-projetos executáveis com testes e benchmarks em mais de 10 linguagens",
+      ],
+    },
     stack: ["TypeScript", "Python", "Go", "Rust", "C++", "Elixir"],
     quickCommand: "git clone https://github.com/AlexGalhardo/computer-science-fundamentals.git",
     languages: {
@@ -226,6 +281,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "doclip",
+    aliases: ["clip", "clips"],
     name: "doclip",
     repo: "AlexGalhardo/doclip",
     githubUrl: "https://github.com/AlexGalhardo/doclip",
@@ -249,6 +305,17 @@ export const PROJECTS: Project[] = [
       "Folder-as-playlist browsing with instant side-by-side preview and 2x/loop playback",
       "One-click audio extraction and automatic lightweight compression to save disk space",
     ],
+    pt: {
+      categoryLabel: "Estúdio Desktop",
+      tagline: "Gerenciador offline multiplataforma para baixar, editar, extrair áudio e reproduzir clipes curtos.",
+      summary:
+        "Aplicativo gratuito, privado e offline para Windows, macOS, Linux e Android para baixar, organizar em pastas como playlists, recortar, extrair áudio e reproduzir vídeos curtos do YouTube, TikTok, X, Instagram e Reddit sem contas na nuvem.",
+      highlights: [
+        "Núcleo nativo multiplataforma em Rust com interfaces Slint/GPUI e biblioteca SQLite",
+        "Navegação de pastas como playlists com prévia instantânea lado a lado e reprodução 2x/loop",
+        "Extração de áudio em um clique e compressão leve automática para economizar disco",
+      ],
+    },
     stack: ["Rust", "Slint", "GPUI", "SQLite", "TypeScript"],
     quickCommand: "git clone https://github.com/AlexGalhardo/doclip.git",
     languages: {
@@ -262,6 +329,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "toolsusy",
+    aliases: ["toolbox", "56"],
     name: "toolsusy",
     repo: "AlexGalhardo/toolsusy",
     githubUrl: "https://github.com/AlexGalhardo/toolsusy",
@@ -285,6 +353,17 @@ export const PROJECTS: Project[] = [
       "Single Go binary + native desktop app + self-hosted Docker deployment",
       "Zero external uploads — private files stay strictly on local hardware",
     ],
+    pt: {
+      categoryLabel: "CLI & Toolbox",
+      tagline: "56 ferramentas locais offline de arquivos e desenvolvimento em um único binário Go — para humanos e agentes de IA.",
+      summary:
+        "Caixa de ferramentas self-hosted em Go e Vukem para converter, comprimir, transcrever, aplicar OCR (Tesseract), vetorizar (vtracer) e editar PDFs, imagens, vídeos, áudios e documentos direto na sua máquina ou via Docker.",
+      highlights: [
+        "56 ferramentas locais cobrindo PDF, imagem, sprite sheet, OCR, vetorização SVG, vídeo e utilitários dev",
+        "Binário único em Go + aplicativo desktop nativo + deploy self-hosted em Docker",
+        "Zero uploads externos — arquivos privados nunca saem do seu hardware",
+      ],
+    },
     stack: ["Go", "Vukem", "TypeScript", "Docker", "Tesseract"],
     quickCommand: "git clone https://github.com/AlexGalhardo/toolsusy.git",
     languages: {
@@ -298,6 +377,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "cli-turn-based-rpg-game",
+    aliases: ["rpg", "game", "rpg-game"],
     name: "CLI-Turn-Based-RPG-Game",
     repo: "AlexGalhardo/CLI-Turn-Based-RPG-Game",
     githubUrl: "https://github.com/AlexGalhardo/CLI-Turn-Based-RPG-Game",
@@ -313,14 +393,26 @@ export const PROJECTS: Project[] = [
     pushedAt: "2026-12-20",
     tagline: "Endless terminal RPG implemented 9 times with golden-file parity — including x86-64 Assembly.",
     summary:
-      "Didactic polyglot monorepo implementing the exact same endless turn-based terminal RPG nine times side by side: C, C++, Rust, Go, Elixir, TypeScript, Python, Lua, and x86-64 Assembly — all verified against shared data and identical golden-file behavioral tests.",
+      "Didactic polyglot monorepo implementing the exact same endless turn-based terminal RPG nine times side by side: C, C++, Rust, Go, Elixir, TypeScript, Python, Lua, and x86-64 Assembly — all verified against shared data and identical golden-file behavioral tests. Playable right inside this terminal via `play rpg`!",
     highlights: [
       "9 complete implementations obeying identical combat math, vocations, and difficulty rules",
       "Full x86-64 Assembly engine proven against the exact same golden test suite",
-      "Cross-language architecture comparison from high-level dynamic scripts down to raw registers",
+      "Live playable port running right inside this terminal (`play rpg`)",
     ],
+    pt: {
+      categoryLabel: "CC & Poliglota",
+      tagline: "RPG infinito de terminal implementado 9 vezes com paridade por golden-files — incluindo Assembly x86-64.",
+      summary:
+        "Monorepo poliglota didático implementando exatamente o mesmo RPG infinito por turnos nove vezes lado a lado: C, C++, Rust, Go, Elixir, TypeScript, Python, Lua e Assembly x86-64 — todos validados contra dados compartilhados e testes golden-file idênticos. Jogável aqui mesmo via `play rpg`!",
+      highlights: [
+        "9 implementações completas seguindo exatamente a mesma matemática de combate, vocações e regras",
+        "Motor completo em Assembly x86-64 comprovado contra a mesma suíte de testes golden-file",
+        "Port jogável ao vivo rodando dentro deste terminal (`play rpg`)",
+      ],
+    },
     stack: ["C", "C++", "Rust", "Go", "Elixir", "Assembly", "Lua", "Python", "TypeScript"],
-    quickCommand: "git clone https://github.com/AlexGalhardo/CLI-Turn-Based-RPG-Game.git",
+    quickCommand: "play rpg",
+    playableRpg: true,
     languages: {
       C: 634242,
       JavaScript: 567087,
@@ -337,6 +429,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "vukem-kanban",
+    aliases: ["kanban", "board"],
     name: "vukem-kanban",
     repo: "AlexGalhardo/vukem-kanban",
     githubUrl: "https://github.com/AlexGalhardo/vukem-kanban",
@@ -358,6 +451,17 @@ export const PROJECTS: Project[] = [
       "Pure-Go SQLite (no CGO) + htmx 4 + Tailwind CSS 4 on top of Vukem",
       "Distributes as cross-platform Go binaries or a Windows desktop sidecar app",
     ],
+    pt: {
+      categoryLabel: "Framework",
+      tagline: "Quadro kanban pessoal offline inspirado no Linear, feito com Vukem, SQLite sem CGO e htmx 4.",
+      summary:
+        "Quadro kanban open-source para projetos de software que abre direto no board sem contas nem login. Construído em Go e Vukem com SQLite 100% Go (modernc.org/sqlite), htmx 4 e Tailwind CSS 4 — distribuído como binários web nativos e sidecar desktop.",
+      highlights: [
+        "Zero contas, abertura instantânea, fluxo 100% offline em máquina local",
+        "SQLite puro em Go (sem CGO) + htmx 4 + Tailwind CSS 4 sobre o Vukem",
+        "Distribuído como binários Go multiplataforma ou aplicativo desktop Windows",
+      ],
+    },
     stack: ["Go", "Vukem", "SQLite", "htmx 4", "Tailwind CSS 4"],
     quickCommand: "git clone https://github.com/AlexGalhardo/vukem-kanban.git",
     languages: {
@@ -371,6 +475,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "add-agent-skills",
+    aliases: ["skills", "agent-skills"],
     name: "add-agent-skills",
     repo: "AlexGalhardo/add-agent-skills",
     githubUrl: "https://github.com/AlexGalhardo/add-agent-skills",
@@ -394,6 +499,17 @@ export const PROJECTS: Project[] = [
       "Auto-detects agent directories already present in the current repository",
       "Handles safe overwrite prompts and surfaces catalog freshness against latest releases",
     ],
+    pt: {
+      categoryLabel: "CLI & Toolbox",
+      tagline: "CLI com checklist interativo para instalar skills oficiais de agentes de IA direto do GitHub.",
+      summary:
+        "Elimina a cópia manual de pastas de skills entre repositórios. Detecta automaticamente os agentes de código presentes no workspace, exibe um checklist categorizado e baixa os arquivos oficiais mais recentes direto dos repositórios upstream no GitHub.",
+      highlights: [
+        "Executa sem instalação via bunx, npx ou deno run direto do npm & JSR",
+        "Detecta automaticamente diretórios de agentes já configurados no repositório atual",
+        "Confirma sobrescritas com segurança e verifica atualizações contra as últimas releases",
+      ],
+    },
     stack: ["TypeScript", "Bun", "npm", "JSR", "CLI"],
     quickCommand: "bunx @galhardoalex/add-agent-skills",
     languages: {
@@ -403,6 +519,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "telegram-logger",
+    aliases: ["logger", "telegram"],
     name: "telegram-logger",
     repo: "AlexGalhardo/telegram-logger",
     githubUrl: "https://github.com/AlexGalhardo/telegram-logger",
@@ -426,6 +543,17 @@ export const PROJECTS: Project[] = [
       "Never throws: failed delivery never breaks your request handler or catch block",
       "HTML-escapes untrusted user input and enforces Telegram's 4096-character message ceiling",
     ],
+    pt: {
+      categoryLabel: "CLI & Toolbox",
+      tagline: "Logger TypeScript sem dependências e sem exceções que envia alertas estruturados ao Telegram.",
+      summary:
+        "Logger leve e agnóstico de runtime construído exclusivamente com fetch nativo para entregar erros, avisos, eventos e formulários estruturados em chats e canais do Telegram no Node 18+, Bun, Deno, Next.js (Node & Edge) e Cloudflare Workers.",
+      highlights: [
+        "Zero dependências externas — usa apenas a API padrão Web fetch",
+        "Nunca lança exceções: falhas de envio jamais quebram seu handler ou bloco catch",
+        "Escapa HTML de entradas não confiáveis e respeita o limite de 4096 caracteres do Telegram",
+      ],
+    },
     stack: ["TypeScript", "Native Fetch", "Bun", "Edge", "JSR", "npm"],
     quickCommand: "bun add @galhardoalex/telegram-logger",
     languages: {
@@ -435,6 +563,16 @@ export const PROJECTS: Project[] = [
     orbit: { radius: 1.52, inclination: -0.72, phase: 2.75, speed: 0.23 },
   },
 ];
+
+export function findProject(query: string): Project | undefined {
+  const q = query.trim().toLowerCase();
+  if (!q) return undefined;
+  return (
+    PROJECTS.find((p) => p.id.toLowerCase() === q || p.name.toLowerCase() === q) ??
+    PROJECTS.find((p) => p.aliases.some((a) => a.toLowerCase() === q)) ??
+    PROJECTS.find((p) => p.id.toLowerCase().includes(q) || p.name.toLowerCase().includes(q))
+  );
+}
 
 export function getLanguageSlices(languages: Record<string, number>, max = 4): LanguageSlice[] {
   const entries = Object.entries(languages).sort((a, b) => b[1] - a[1]);

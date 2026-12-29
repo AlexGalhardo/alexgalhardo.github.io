@@ -1,9 +1,6 @@
 ---
 import "@fontsource/bricolage-grotesque/latin-600.css";
 import "@fontsource/bricolage-grotesque/latin-700.css";
-import "@fontsource/dm-sans/latin-400.css";
-import "@fontsource/dm-sans/latin-500.css";
-import "@fontsource/dm-sans/latin-700.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "@fontsource/jetbrains-mono/latin-600.css";
@@ -19,14 +16,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://alexgalh
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="phosphor">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Alex Galhardo" />
-    <meta name="theme-color" content="#090C0B" />
+    <meta name="theme-color" content="#070A09" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -41,10 +38,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://alexgalh
     <script is:inline>
       (() => {
         try {
-          const saved = localStorage.getItem("ag-theme");
-          if (saved === "light" || saved === "dark") {
-            document.documentElement.dataset.theme = saved;
+          const t = localStorage.getItem("ag-theme");
+          if (t === "phosphor" || t === "amber" || t === "ice" || t === "paper") {
+            document.documentElement.dataset.theme = t;
           }
+          const l = localStorage.getItem("ag-lang");
+          if (l === "pt") document.documentElement.lang = "pt-BR";
         } catch {
           // Ignore storage errors
         }
@@ -52,7 +51,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://alexgalh
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#terminal-input">Skip to terminal prompt</a>
     <slot />
   </body>
 </html>
