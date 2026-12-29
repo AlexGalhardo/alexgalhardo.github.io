@@ -65,7 +65,7 @@ for (let i = 0; i < CUBE_VERTS.length; i++) {
   }
 }
 
-const MATRIX_GLYPHS = "01アイウエオカキクケコサシスセソタチツテトナニヌネノ<>{}[]/*+-=;:";
+const MATRIX_GLYPHS = "01";
 
 export function mountAmbientCanvas(canvas: HTMLCanvasElement): AmbientCanvasController {
   const ctx = canvas.getContext("2d");
@@ -88,7 +88,7 @@ export function mountAmbientCanvas(canvas: HTMLCanvasElement): AmbientCanvasCont
 
   let mode: Ambient3DMode = "orbit";
   let paused = reducedMotion;
-  let matrixOn = false;
+  let matrixOn = true;
   let hidden = document.hidden;
 
   let rotX = 0.34;
@@ -108,7 +108,9 @@ export function mountAmbientCanvas(canvas: HTMLCanvasElement): AmbientCanvasCont
 
   let matrixCols = 0;
   let matrixDrops: number[] = [];
-  const matrixFontSize = 15;
+  let matrixSpeeds: number[] = [];
+  let matrixTrails: number[] = [];
+  const matrixFontSize = 16;
 
   function resize(): void {
     width = window.innerWidth;
@@ -120,8 +122,11 @@ export function mountAmbientCanvas(canvas: HTMLCanvasElement): AmbientCanvasCont
     canvas.style.height = `${height}px`;
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    const rows = Math.ceil(height / matrixFontSize);
     matrixCols = Math.ceil(width / matrixFontSize);
-    matrixDrops = Array.from({ length: matrixCols }, () => Math.random() * -40);
+    matrixDrops = Array.from({ length: matrixCols }, () => Math.random() * (rows + 18) - 18);
+    matrixSpeeds = Array.from({ length: matrixCols }, () => 7 + Math.random() * 11);
+    matrixTrails = Array.from({ length: matrixCols }, () => 12 + Math.floor(Math.random() * 12));
     if (paused) renderFrame(0);
   }
 
@@ -165,31 +170,49 @@ export function mountAmbientCanvas(canvas: HTMLCanvasElement): AmbientCanvasCont
   function drawMatrix(colors: ReturnType<typeof readColors>, dt: number): void {
     const c = ctx!;
     c.save();
-    c.font = `500 ${matrixFontSize}px "JetBrains Mono", monospace`;
-    c.fillStyle = colors.accent;
-    const step = dt * 15;
+    c.font = `600 ${matrixFontSize}px "JetBrains Mono", monospace`;
+    c.textBaseline = "top";
+    const bitFlipTick = Math.floor(elapsed * 3.5);
+
     for (let i = 0; i < matrixCols; i++) {
       const yIndex = matrixDrops[i] ?? 0;
-      const x = i * matrixFontSize;
-      const y = yIndex * matrixFontSize;
+      const trailLen = matrixTrails[i] ?? 16;
+      const headRow = Math.floor(yIndex);
+      const x = i * matrixFontSize + 2;
 
-      if (y > -matrixFontSize * 6 && y < height + matrixFontSize * 6) {
-        const trailLen = 8;
-        for (let t = 0; t < trailLen; t++) {
-          const ty = y - t * matrixFontSize;
-          if (ty < -matrixFontSize || ty > height + matrixFontSize) continue;
-          const charIndex = Math.floor(Math.abs(Math.sin(i * 19.3 + Math.floor(yIndex - t) * 7.1)) * MATRIX_GLYPHS.length);
-          const ch = MATRIX_GLYPHS[charIndex % MATRIX_GLYPHS.length] ?? "0";
-          const alpha = t === 0 ? (colors.isPaper ? 0.55 : 0.72) : Math.max(0.03, (1 - t / trailLen) * (colors.isPaper ? 0.22 : 0.34));
-          c.globalAlpha = alpha;
-          c.fillText(ch, x, ty);
+      for (let t = 0; t < trailLen; t++) {
+        const row = headRow - t;
+        const ty = row * matrixFontSize;
+        if (ty < -matrixFontSize || ty > height) continue;
+
+        // Deterministic per-cell binary digit with subtle occasional flips as it falls
+        const hash = Math.sin(i * 127.1 + row * 311.7 + ((row + i) % 7 === 0 ? bitFlipTick * 17.3 : 0)) * 43758.5453;
+        const bit = MATRIX_GLYPHS[Math.abs(Math.floor(hash)) & 1] ?? "0";
+
+        if (t === 0) {
+          c.fillStyle = colors.isPaper ? colors.accent : "#e6fff3";
+          c.globalAlpha = colors.isPaper ? 0.82 : 0.92;
+        } else if (t <= 2) {
+          c.fillStyle = colors.accent;
+          c.globalAlpha = colors.isPaper ? 0.52 : 0.68;
+        } else {
+          const fade = Math.pow(1 - t / trailLen, 1.35);
+          c.fillStyle = colors.accent;
+          c.globalAlpha = Math.max(0.03, fade * (colors.isPaper ? 0.34 : 0.48));
         }
+
+        c.fillText(bit, x, ty);
       }
 
       if (!paused) {
-        matrixDrops[i] = yIndex + step * (0.65 + (i % 5) * 0.14);
-        if (y - 8 * matrixFontSize > height && Math.random() > 0.94) {
-          matrixDrops[i] = -Math.random() * 14;
+        const speed = matrixSpeeds[i] ?? 10;
+        const nextY = yIndex + dt * speed;
+        if ((nextY - trailLen) * matrixFontSize > height) {
+          matrixDrops[i] = -Math.random() * 12;
+          matrixSpeeds[i] = 7 + Math.random() * 11;
+          matrixTrails[i] = 12 + Math.floor(Math.random() * 12);
+        } else {
+          matrixDrops[i] = nextY;
         }
       }
     }
