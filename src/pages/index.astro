@@ -1,0 +1,732 @@
+---
+import Icon from "../components/Icon.astro";
+import {
+  formatMegabytes,
+  getAggregateLanguageStats,
+  getLanguageSlices,
+  LANGUAGE_COLORS,
+  PROFILE,
+  PROJECTS,
+} from "../data/projects";
+import Layout from "../layouts/Layout.astro";
+
+const featuredProjects = PROJECTS.filter((p) => p.featured);
+const aggregateLangs = getAggregateLanguageStats();
+const liveSites = PROJECTS.filter((p) => p.homepageUrl);
+
+const filterOptions = [
+  { key: "all", label: `All (${PROJECTS.length})` },
+  { key: "rust", label: "Rust" },
+  { key: "go", label: "Go" },
+  { key: "typescript", label: "TypeScript" },
+  { key: "c", label: "C / Polyglot" },
+  { key: "desktop", label: "Desktop" },
+  { key: "tools", label: "CLI & Tools" },
+];
+
+const engineeringPrinciples = [
+  {
+    title: "Local-first & private by architecture",
+    detail:
+      "Tools like DoClip, Toolsusy, Stuarty, and Vukem Kanban run straight on your machine with zero mandatory accounts, zero cloud upload tax, and credentials staying on disk.",
+    tags: ["Offline", "SQLite", "Native"],
+  },
+  {
+    title: "Single-binary & zero-bloat runtimes",
+    detail:
+      "From Go stdlib net/http frameworks and pure-Go zero-CGO SQLite to zero-dependency TypeScript libraries on native fetch — small dependency graphs stay fast and auditable.",
+    tags: ["net/http", "Zero-CGO", "Zero-Deps"],
+  },
+  {
+    title: "Polyglot systems depth",
+    detail:
+      "Choosing the right runtime for the workload: Rust + GPUI Kit for native desktop & console static recompilation, Go for concurrent cores, TypeScript for developer CLIs, and x86-64 Assembly for fundamentals.",
+    tags: ["Rust", "Go", "TypeScript", "x86-64 ASM"],
+  },
+  {
+    title: "Built for humans and AI agents alike",
+    detail:
+      "Predictable CLI contracts, golden-file parity test suites, automated agent skill installers, and local toolchains that let developers and coding agents collaborate safely.",
+    tags: ["CLI Contracts", "Golden Tests", "Agent Skills"],
+  },
+];
+---
+
+<Layout
+  title="Alex Galhardo — Open Source Systems, Go & Rust Engineering"
+  description="Personal portfolio and interactive open-source index of Alex Galhardo: local-first native tools, Go & Rust engines, full-stack frameworks, and polyglot CS foundations."
+>
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg-ground)]/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+      <a
+        href="#top"
+        class="inline-flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-[var(--ink-primary)] transition hover:text-[var(--accent)]"
+      >
+        <span class="inline-block h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+        <span>{PROFILE.prompt}:~$</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden items-center gap-6 text-sm text-[var(--ink-secondary)] md:flex">
+        <a href="#work" class="transition hover:text-[var(--ink-primary)]">Open Source</a>
+        <a href="#ledger" class="transition hover:text-[var(--ink-primary)]">Full Index</a>
+        <a href="#architecture" class="transition hover:text-[var(--ink-primary)]">Architecture</a>
+        <a href="#contact" class="transition hover:text-[var(--ink-primary)]">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-focus-terminal
+          class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink-secondary)] transition hover:border-[var(--border-accent)] hover:text-[var(--ink-primary)]"
+          title="Focus interactive terminal shell (/ or Ctrl+K)"
+        >
+          <Icon name="terminal" class="h-3.5 w-3.5 text-[var(--accent)]" />
+          <span class="hidden sm:inline">Shell</span>
+          <kbd class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-xs text-[var(--ink-muted)]">/</kbd>
+        </button>
+
+        <button
+          type="button"
+          data-theme-toggle
+          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink-secondary)] transition hover:border-[var(--border-accent)] hover:text-[var(--ink-primary)]"
+          aria-label="Toggle color theme"
+        >
+          <Icon name="sun" class="h-3.5 w-3.5 text-[var(--accent-amber)]" />
+          <span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero: Asymmetric Split (Identity + Live 2D Terminal | Interactive 3D Orbital Polyhedron) -->
+    <section id="top" class="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:pb-24 lg:pt-20">
+      <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-12">
+        <div class="space-y-8">
+          <div class="space-y-5">
+            <h1 class="font-display text-[clamp(2.65rem,5.4vw,4.45rem)] font-bold leading-[1.03] text-[var(--ink-primary)]">
+              {PROFILE.headline}
+            </h1>
+            <p class="max-w-[60ch] text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+              {PROFILE.bio}
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#work"
+                class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 font-mono text-xs font-semibold text-[var(--accent-ink)] transition hover:opacity-90"
+              >
+                <span>Explore 10 repositories</span>
+                <Icon name="arrow-up-right" class="h-4 w-4" />
+              </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent)]"
+              >
+                <Icon name="github" class="h-4 w-4" />
+                <span>github.com/{PROFILE.handle}</span>
+              </a>
+              <span class="font-mono text-xs text-[var(--ink-muted)] tabular">
+                {PROFILE.publicRepos} public repos &middot; {PROFILE.followers} followers
+              </span>
+            </div>
+          </div>
+
+          <!-- Embedded Live Interactive 2D Terminal Shell -->
+          <div id="terminal" class="terminal-shell overflow-hidden" aria-label="Interactive portfolio terminal">
+            <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-xs text-[#8CA396]">
+              <div class="flex items-center gap-2">
+                <Icon name="terminal" class="h-3.5 w-3.5 text-[#36E598]" />
+                <span class="text-[#EEF4F0]">interactive-shell</span>
+                <span class="hidden sm:inline">&middot; {PROFILE.domain}</span>
+              </div>
+              <span class="text-xs text-[#7F9489]">Tab completes &middot; &uarr;&darr; history</span>
+            </div>
+
+            <div
+              data-terminal-output
+              role="log"
+              aria-live="polite"
+              class="h-48 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed sm:h-52"
+            >
+              <div class="text-[#36E598]">
+                {PROFILE.prompt}:~$ <span class="text-[#EEF4F0]">status --open-source</span>
+              </div>
+              <div class="text-[#DCE7E0]">
+                Loaded 10 repositories (Rust, Go, TypeScript, C, x86-64 ASM) &middot; 1,284+ stars on CS Fundamentals.
+              </div>
+              <div class="text-[#8CA396]">
+                Type <span class="text-[#EEF4F0]">help</span>, <span class="text-[#EEF4F0]">ls rust</span>, <span class="text-[#EEF4F0]">cat reforgeon</span>, <span class="text-[#EEF4F0]">stack</span>, or <span class="text-[#EEF4F0]">theme</span>.
+              </div>
+            </div>
+
+            <form data-terminal-form class="flex items-center gap-2 border-t border-white/10 px-4 py-2.5 font-mono text-xs">
+              <label for="shell-input" class="shrink-0 text-[#36E598]">{PROFILE.prompt}:~$</label>
+              <input
+                id="shell-input"
+                data-terminal-input
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="help"
+                class="w-full bg-transparent text-[#EEF4F0] placeholder:text-[#6E8579] focus:outline-none"
+              />
+              <span class="terminal-caret" aria-hidden="true"></span>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-1.5 border-t border-white/10 bg-white/[0.02] px-4 py-2 font-mono text-xs">
+              <span class="mr-1 text-[#7F9489]">Run:</span>
+              {
+                ["help", "whoami", "ls rust", "ls go", "cat vukem", "stack", "theme"].map((cmd) => (
+                  <button
+                    type="button"
+                    data-quick-cmd={cmd}
+                    class="rounded border border-white/12 px-2 py-0.5 text-[#B6C8BE] transition hover:border-[#36E598]/60 hover:text-[#36E598]"
+                  >
+                    {cmd}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Polyhedron + Orbital Repository Telemetry -->
+        <div class="panel overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5 font-mono text-xs">
+            <div class="flex items-center gap-2 text-[var(--ink-primary)]">
+              <Icon name="cube" class="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>3D Orbital Repo Graph</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span data-hud-coords class="hidden text-xs text-[var(--ink-muted)] tabular sm:inline">
+                rx:0.34 ry:0.58
+              </span>
+              <button
+                type="button"
+                data-scene-toggle
+                aria-pressed="false"
+                class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 text-xs text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+              >
+                Pause 3D
+              </button>
+            </div>
+          </div>
+
+          <div class="relative h-[340px] w-full sm:h-[400px] lg:h-[440px]">
+            <canvas
+              data-scene-3d
+              class="block h-full w-full touch-none"
+              aria-label="Interactive 3D wireframe polyhedron orbited by 10 open-source repository nodes. Drag to rotate or click any node to inspect a repository."
+              role="img"
+            ></canvas>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 border-t border-[var(--border)] px-4 py-2.5 font-mono text-xs text-[var(--ink-secondary)]">
+            <span data-hud-node class="truncate">
+              10 repositories in orbit — drag to rotate, click any node
+            </span>
+            <span class="shrink-0 text-[var(--ink-muted)] tabular">60fps canvas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source Work: Filters + Flagship 3D-Tilt Editorial Showcase -->
+    <section id="work" class="border-t border-[var(--border)]">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="space-y-3">
+            <h2 class="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
+              Open Source Engineering
+            </h2>
+            <p class="max-w-[66ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+              Ten production repositories spanning Rust console recompilers, GPU desktop studios, full-stack Go MVC frameworks, 56-tool local binaries, and 9-language polyglot computer science systems.
+            </p>
+          </div>
+
+          <div class="font-mono text-xs text-[var(--ink-muted)] tabular" data-visible-count>
+            10 of 10 repositories
+          </div>
+        </div>
+
+        <!-- Filter Bar + Live Search -->
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter repositories by language or domain">
+            {
+              filterOptions.map((opt, idx) => (
+                <button
+                  type="button"
+                  data-filter-lang={opt.key}
+                  aria-pressed={idx === 0 ? "true" : "false"}
+                  class="filter-btn rounded-full px-3.5 py-1.5 font-mono text-xs font-medium"
+                >
+                  {opt.label}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="relative w-full sm:w-64">
+            <Icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]" />
+            <input
+              type="search"
+              data-project-search
+              placeholder="Filter by repo or stack..."
+              aria-label="Search repositories"
+              class="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] py-2 pl-9 pr-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div
+          data-empty-state
+          hidden
+          class="panel mt-8 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center"
+        >
+          <p class="font-mono text-sm text-[var(--ink-secondary)]">
+            No repositories matched the current filter query.
+          </p>
+          <button
+            type="button"
+            data-reset-filters
+            class="rounded-lg bg-[var(--accent)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--accent-ink)]"
+          >
+            Reset filters
+          </button>
+        </div>
+
+        <!-- Asymmetric Flagship Bento (4 Monumental Systems with 3D Inner-Surface Tilt) -->
+        <div class="mt-8 grid gap-5 lg:grid-cols-12">
+          {
+            featuredProjects.map((project) => {
+              const slices = getLanguageSlices(project.languages, 4);
+              const spanClass = project.featuredSpan === "wide" ? "lg:col-span-7" : "lg:col-span-5";
+              const langColor = LANGUAGE_COLORS[project.primaryLanguage] ?? "#36E598";
+              return (
+                <article
+                  data-project-item={project.id}
+                  data-tilt-card
+                  class={`tilt-card ${spanClass}`}
+                >
+                  <div class="tilt-surface flex h-full flex-col justify-between gap-6 p-6">
+                    <div class="space-y-4">
+                      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs tabular">
+                        <div class="flex items-center gap-2">
+                          <span
+                            class="inline-block h-2.5 w-2.5 rounded-full"
+                            style={`background-color:${langColor}`}
+                            aria-hidden="true"
+                          ></span>
+                          <span class="text-[var(--ink-primary)]">{project.primaryLanguage}</span>
+                          <span class="text-[var(--ink-muted)]">&middot;</span>
+                          <span class="text-[var(--ink-muted)]">{project.categoryLabel}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          {project.stars > 0 && (
+                            <span class="inline-flex items-center gap-1 text-[var(--accent-amber)]">
+                              <Icon name="star" class="h-3.5 w-3.5" />
+                              {project.stars.toLocaleString()}
+                            </span>
+                          )}
+                          <span class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[var(--accent)]">
+                            {project.release}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div class="space-y-2">
+                        <h3 class="font-display text-2xl font-bold text-[var(--ink-primary)]">
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="transition hover:text-[var(--accent)]"
+                          >
+                            {project.name}
+                          </a>
+                        </h3>
+                        <p class="max-w-[65ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+                          {project.summary}
+                        </p>
+                      </div>
+
+                      <!-- Real Language Byte Ratio Bar -->
+                      <div class="space-y-1.5 pt-1">
+                        <div class="flex h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                          {slices.map((s) => (
+                            <span
+                              style={`width:${s.percent}%;background-color:${s.color}`}
+                              title={`${s.name}: ${s.percent}%`}
+                            ></span>
+                          ))}
+                        </div>
+                        <div class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-[var(--ink-muted)] tabular">
+                          {slices.map((s) => (
+                            <span>
+                              {s.name} {s.percent}%
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                      <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 text-[var(--ink-primary)] transition hover:text-[var(--accent)]"
+                        >
+                          <Icon name="github" class="h-3.5 w-3.5" />
+                          <span>Source</span>
+                        </a>
+                        {project.homepageUrl && (
+                          <a
+                            href={project.homepageUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-[var(--ink-secondary)] transition hover:text-[var(--accent)]"
+                          >
+                            <Icon name="globe" class="h-3.5 w-3.5" />
+                            <span>{project.homepageLabel}</span>
+                          </a>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        data-inspect-project={project.id}
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      >
+                        <span>Inspect spec</span>
+                        <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <!-- Complete Engineering Ledger (All 10 Repositories in High-Density Scannable Index) -->
+        <div id="ledger" class="mt-14 space-y-4">
+          <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+            <h3 class="font-display text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+              Repository Index
+            </h3>
+            <p class="font-mono text-xs text-[var(--ink-muted)]">
+              Click any row's inspect trigger or run <code class="text-[var(--accent)]">cat &lt;repo&gt;</code> in the shell
+            </p>
+          </div>
+
+          <div class="panel overflow-hidden">
+            <div class="hidden grid-cols-[minmax(0,1.4fr)_110px_92px_minmax(0,2.2fr)_188px] gap-4 border-b border-[var(--border)] bg-[var(--bg-elevated)]/60 px-5 py-3 font-mono text-xs font-semibold text-[var(--ink-muted)] md:grid">
+              <span>Repository</span>
+              <span>Language</span>
+              <span>Release</span>
+              <span>Summary</span>
+              <span class="text-right">Actions</span>
+            </div>
+
+            <div class="divide-y divide-[var(--border)]">
+              {
+                PROJECTS.map((project) => {
+                  const langColor = LANGUAGE_COLORS[project.primaryLanguage] ?? "#36E598";
+                  return (
+                    <div
+                      data-project-item={project.id}
+                      class="ledger-row grid gap-3 px-5 py-4 md:grid-cols-[minmax(0,1.4fr)_110px_92px_minmax(0,2.2fr)_188px] md:items-center md:gap-4"
+                    >
+                      <div class="min-w-0">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-display text-base font-bold text-[var(--ink-primary)] transition hover:text-[var(--accent)]"
+                        >
+                          {project.name}
+                        </a>
+                        <div class="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--ink-muted)] tabular">
+                          <span>{project.license}</span>
+                          {project.stars > 0 && (
+                            <span class="text-[var(--accent-amber)]">{project.stars.toLocaleString()} stars</span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-2 font-mono text-xs text-[var(--ink-primary)]">
+                        <span
+                          class="inline-block h-2 w-2 rounded-full"
+                          style={`background-color:${langColor}`}
+                          aria-hidden="true"
+                        ></span>
+                        <span>{project.primaryLanguage}</span>
+                      </div>
+
+                      <div class="font-mono text-xs text-[var(--accent)] tabular">{project.release}</div>
+
+                      <p class="text-sm leading-snug text-[var(--ink-secondary)]">
+                        {project.tagline}
+                      </p>
+
+                      <div class="flex flex-wrap items-center gap-2 md:justify-end">
+                        {project.homepageUrl && (
+                          <a
+                            href={project.homepageUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${project.name} live website`}
+                            class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2.5 py-1 font-mono text-xs text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+                          >
+                            <span>Site</span>
+                            <Icon name="arrow-up-right" class="h-3 w-3" />
+                          </a>
+                        )}
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.name} GitHub repository`}
+                          class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2.5 py-1 font-mono text-xs text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+                        >
+                          <Icon name="github" class="h-3.5 w-3.5" />
+                          <span class="sr-only">GitHub</span>
+                        </a>
+                        <button
+                          type="button"
+                          data-inspect-project={project.id}
+                          class="rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          Inspect
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture, Stack Telemetry & 2D Interactive Oscilloscope -->
+    <section id="architecture" class="border-t border-[var(--border)]">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12">
+          <div class="space-y-6">
+            <div class="space-y-3">
+              <h2 class="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
+                Systems & Stack Telemetry
+              </h2>
+              <p class="max-w-[60ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+                Real byte-level language distribution aggregated across all ten showcased repositories, from Go cores and Rust GPU engines to TypeScript CLIs and x86-64 Assembly.
+              </p>
+            </div>
+
+            <!-- Interactive 2D Signal Oscilloscope -->
+            <div class="panel overflow-hidden">
+              <div class="flex items-center justify-between border-b border-[var(--border)] px-4 py-2 font-mono text-xs text-[var(--ink-muted)]">
+                <span>2D Signal Trace &middot; Move pointer to modulate frequency</span>
+                <span class="text-[var(--accent)] tabular">Go / Rust / TS</span>
+              </div>
+              <canvas
+                data-oscilloscope-2d
+                class="block h-24 w-full"
+                aria-label="Interactive 2D multi-harmonic signal waveform"
+                role="img"
+              ></canvas>
+            </div>
+
+            <!-- Real Aggregated Language Telemetry -->
+            <div class="panel space-y-4 p-5">
+              <div class="flex items-center justify-between font-mono text-xs text-[var(--ink-muted)]">
+                <span>Codebase composition (10 repos)</span>
+                <span class="tabular">GitHub API telemetry</span>
+              </div>
+
+              <div class="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                {
+                  aggregateLangs.map((lang) => (
+                    <span
+                      style={`width:${lang.percent}%;background-color:${lang.color}`}
+                      title={`${lang.name}: ${lang.percent}%`}
+                    ></span>
+                  ))
+                }
+              </div>
+
+              <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-1 sm:grid-cols-2">
+                {
+                  aggregateLangs.map((lang) => (
+                    <div class="flex items-center justify-between gap-2 font-mono text-xs tabular">
+                      <span class="inline-flex items-center gap-2 text-[var(--ink-primary)]">
+                        <span
+                          class="inline-block h-2.5 w-2.5 rounded-full"
+                          style={`background-color:${lang.color}`}
+                          aria-hidden="true"
+                        ></span>
+                        {lang.name}
+                      </span>
+                      <span class="text-[var(--ink-muted)]">
+                        {lang.percent.toFixed(1)}% ({formatMegabytes(lang.bytes)})
+                      </span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Engineering Ethos -->
+          <div class="grid gap-4 sm:grid-cols-2">
+            {
+              engineeringPrinciples.map((item) => (
+                <article class="panel flex flex-col justify-between gap-5 p-6">
+                  <div class="space-y-2.5">
+                    <h3 class="font-display text-lg font-bold text-[var(--ink-primary)]">
+                      {item.title}
+                    </h3>
+                    <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {item.detail}
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    {item.tags.map((tag) => (
+                      <span class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--ink-muted)]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact & Live Project Sites Directory -->
+  <footer id="contact" class="border-t border-[var(--border)] bg-[var(--bg-surface)]">
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+      <div class="grid gap-10 md:grid-cols-3">
+        <div class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-[var(--ink-primary)]">
+            Connect & Follow the Code
+          </h2>
+          <p class="max-w-[42ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+            All ten projects are developed in the open on GitHub with MIT / Apache-2.0 licensing, CI workflows, and reproducible builds.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1 font-mono text-xs">
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 font-semibold text-[var(--accent-ink)] transition hover:opacity-90"
+            >
+              <Icon name="github" class="h-4 w-4" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={PROFILE.jsrUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-3.5 py-2 text-[var(--ink-primary)] transition hover:border-[var(--accent)]"
+            >
+              <span>JSR Packages</span>
+              <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs font-semibold text-[var(--ink-primary)]">
+            Live Documentation & Registries
+          </h3>
+          <ul class="space-y-2 font-mono text-xs text-[var(--ink-secondary)]">
+            {
+              liveSites.map((p) => (
+                <li>
+                  <a
+                    href={p.homepageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 transition hover:text-[var(--accent)]"
+                  >
+                    <span>{p.name}</span>
+                    <span class="text-[var(--ink-muted)]">&rarr; {p.homepageLabel}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs font-semibold text-[var(--ink-primary)]">
+            Keyboard Shortcuts
+          </h3>
+          <ul class="space-y-2 font-mono text-xs text-[var(--ink-secondary)]">
+            <li class="flex items-center justify-between gap-2">
+              <span>Focus terminal shell</span>
+              <kbd class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 text-xs text-[var(--ink-primary)]">/ or Ctrl+K</kbd>
+            </li>
+            <li class="flex items-center justify-between gap-2">
+              <span>Autocomplete command / repo</span>
+              <kbd class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 text-xs text-[var(--ink-primary)]">Tab</kbd>
+            </li>
+            <li class="flex items-center justify-between gap-2">
+              <span>Close spec inspector</span>
+              <kbd class="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 text-xs text-[var(--ink-primary)]">Esc</kbd>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--border)] pt-6 font-mono text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center">
+        <span>{PROFILE.domain} &middot; Built static with Astro 7.5, Tailwind CSS v4 &amp; Bun 1.5</span>
+        <a href="#top" class="transition hover:text-[var(--accent)]">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Project Spec Inspector Drawer -->
+  <div data-drawer-backdrop data-open="false" class="drawer-backdrop"></div>
+  <aside
+    data-drawer-panel
+    data-open="false"
+    aria-hidden="true"
+    aria-label="Project technical specification inspector"
+    class="drawer-panel"
+  >
+    <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
+      <div class="flex items-center gap-2 font-mono text-xs text-[var(--ink-primary)]">
+        <Icon name="sliders" class="h-4 w-4 text-[var(--accent)]" />
+        <span>spec-inspector</span>
+      </div>
+      <button
+        type="button"
+        data-drawer-close
+        aria-label="Close specification inspector"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1 font-mono text-xs text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+      >
+        <span>Close</span>
+        <Icon name="close" class="h-3.5 w-3.5" />
+      </button>
+    </div>
+    <div data-drawer-content class="flex-1 overflow-y-auto px-6 py-6">
+      <p class="font-mono text-xs text-[var(--ink-muted)]">Select any repository to inspect its architecture and telemetry.</p>
+    </div>
+  </aside>
+
+  <script>
+    import "../scripts/workbench";
+  </script>
+</Layout>
