@@ -75,7 +75,7 @@ export const PROFILE = {
   domain: "alexgalhardo.github.io",
   githubUrl: "https://github.com/AlexGalhardo",
   jsrUrl: "https://jsr.io/@galhardoalex",
-  publicRepos: 30,
+  publicRepos: 31,
   followers: 543,
   headline: "Alex Galhardo",
   bio: "Software engineer building local-first native tools, Go & Rust engines, full-stack frameworks, and polyglot systems foundations — shipped cleanly in the open.",
@@ -84,6 +84,53 @@ export const PROFILE = {
 } as const;
 
 export const PROJECTS: Project[] = [
+  {
+    id: "skatyng",
+    aliases: ["skate", "everest", "runner", "3d"],
+    name: "skatyng",
+    repo: "AlexGalhardo/skatyng",
+    githubUrl: "https://github.com/AlexGalhardo/skatyng",
+    homepageUrl: "https://alexgalhardo.github.io/skatyng/",
+    homepageLabel: "Play & Website",
+    release: "v0.2.0",
+    license: "MIT",
+    primaryLanguage: "TypeScript",
+    primaryLangKey: "typescript",
+    category: "desktop",
+    categoryLabel: "3D Game",
+    featured: true,
+    stars: 0,
+    forks: 0,
+    pushedAt: "2027-01-01",
+    tagline: "3D alpine downhill skateboard runner built with Three.js r188, TypeScript 7.1, and Bun 1.5.",
+    summary:
+      "Carve down a steep 30-degree Mount Everest highway (8,849 m) across winding mountain switchbacks, dynamic weather, roguelite upgrades, and an Everest-grade Expert AI bot. Powered by one shared deterministic TypeScript simulation shipping for Web (playable in-browser), Desktop + Steam (Electrobun CEF, .exe/.dmg/.AppImage), and Android Mobile (Capacitor .apk) with full PS4/DualSense/Xbox Gamepad support.",
+    highlights: [
+      "Deterministic 3-lane downhill simulation with 1,000-seed verified solvable obstacle chunks & roguelite upgrades",
+      "Procedural PBR 3D graphics (Three.js r188), dynamic weather cycles, flying birds, and live Expert AI bot mode",
+      "Multi-platform monorepo: Web (/play), Windows .exe, macOS .dmg, Linux .AppImage, and Android .apk",
+    ],
+    pt: {
+      categoryLabel: "Jogo 3D",
+      tagline: "Jogo 3D de skate downhill alpino feito com Three.js r188, TypeScript 7.1 e Bun 1.5.",
+      summary:
+        "Desça uma rodovia íngreme de 30 graus no Monte Everest (8.849 m) com curvas sinuosas, clima dinâmico, upgrades roguelite e um bot Expert de IA. Alimentado por uma simulação TypeScript determinística compartilhada para Web (jogável direto no navegador), Desktop + Steam (Electrobun CEF, .exe/.dmg/.AppImage) e Mobile Android (Capacitor .apk) com suporte completo a controles PS4/DualSense/Xbox.",
+      highlights: [
+        "Simulação determinística de 3 pistas com obstáculos verificados em 1.000 seeds e upgrades roguelite",
+        "Gráficos 3D PBR procedurais (Three.js r188), clima dinâmico, pássaros voando e modo assistir bot Expert",
+        "Monorepo multiplataforma: Web (/play), Windows .exe, macOS .dmg, Linux .AppImage e Android .apk",
+      ],
+    },
+    stack: ["TypeScript", "Three.js", "Bun 1.5", "Tailwind CSS 4", "Electrobun", "Capacitor", "Astro"],
+    quickCommand: "git clone https://github.com/AlexGalhardo/skatyng.git",
+    languages: {
+      TypeScript: 295000,
+      Astro: 14500,
+      CSS: 9800,
+      Shell: 5400,
+    },
+    orbit: { radius: 1.5, inclination: 0.32, phase: 0.52, speed: 0.26 },
+  },
   {
     id: "reforgeon",
     aliases: ["ps2", "recomp"],

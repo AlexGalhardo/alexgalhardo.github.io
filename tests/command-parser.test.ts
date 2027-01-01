@@ -10,8 +10,10 @@ describe("Terminal Command Parser & Autocomplete", () => {
     expect(parsed.rest).toBe("CLI-Turn-Based-RPG-Game");
   });
 
-  test("resolves all 10 projects and short aliases", () => {
-    expect(PROJECTS.length).toBe(10);
+  test("resolves all 11 projects and short aliases", () => {
+    expect(PROJECTS.length).toBe(11);
+    expect(findProject("skatyng")?.id).toBe("skatyng");
+    expect(findProject("skate")?.id).toBe("skatyng");
     expect(findProject("reforgeon")?.id).toBe("reforgeon");
     expect(findProject("rpg")?.id).toBe("cli-turn-based-rpg-game");
     expect(findProject("csf")?.id).toBe("computer-science-fundamentals");

@@ -563,7 +563,7 @@ export function initTerminalPortfolio(): void {
       ["Resolution", `${window.innerWidth}x${window.innerHeight} @ ${window.devicePixelRatio.toFixed(1)}x`],
       ["Engine", `${browser} · Canvas 2D/3D (${ambient.get3DMode()})`],
       ["Theme", `${theme}${crtOn ? " + CRT" : ""}${ambient.isMatrixEnabled() ? " + Matrix" : ""}`],
-      ["Portfolio", "10 repos · 56 toolsusy tools · 32 CS tracks · 9 RPG langs"],
+      ["Portfolio", "11 repos · 56 toolsusy tools · 32 CS tracks · 9 RPG langs · 3D skate game"],
       ["Badges", `${achievements.count()}/${achievements.total()} unlocked`],
       ["Uptime", upStr],
     ];
